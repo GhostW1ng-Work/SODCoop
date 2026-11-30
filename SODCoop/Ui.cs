@@ -1449,6 +1449,8 @@ namespace SodCoop
 
         static GameObject overlay;
 
+        internal static Transform OverlayRoot() { return Overlay(); }
+
         static Transform Overlay()
         {
             if (overlay != null) return overlay.transform;

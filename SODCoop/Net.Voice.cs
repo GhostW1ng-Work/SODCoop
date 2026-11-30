@@ -257,7 +257,7 @@ namespace SodCoop
             if (!Plugin.CfgVoice.Value || manager == null) { if (micRun || spkRun) VoiceShutdown(); return; }
             float now = Time.realtimeSinceStartup;
             bool held = false;
-            if (!GhostMe && !InMainMenu() && !NetMenu.Open && !cheatOpen && !inviteOpen) { try { held = KeyHeld(VoiceKey()); } catch (Exception __e) { Err.Swallow(__e); } }
+            if (!GhostMe && !InMainMenu() && !NetMenu.Open && !cheatOpen && !inviteOpen && !chatOpen) { try { held = KeyHeld(VoiceKey()); } catch (Exception __e) { Err.Swallow(__e); } }
             if (held) voiceTalkUntil = now + 0.15f;
             bool talk = held || now < voiceTalkUntil;
             if (talk && !micRun && !voiceMicFailed) MicStart();

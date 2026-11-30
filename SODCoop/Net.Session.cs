@@ -807,7 +807,9 @@ namespace SodCoop
                         }
                         UpdateHeld();
 
-                        CrouchBones(crouchBoneK);
+                        bool crawled = false;
+                        if (remoteVent) { try { crawled = CrawlPose(dt); } catch (Exception e) { if (!errorLogged) { errorLogged = true; Plugin.L.LogWarning("[CRAWL] " + e.Message); } } }
+                        if (!crawled) CrouchBones(crouchBoneK);
                     }
                 }
                 Leave();

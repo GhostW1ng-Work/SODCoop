@@ -20,8 +20,13 @@ namespace SodCoop
         static void ToggleCheatMenu()
         {
             if (cheatOpen) { CloseCheatMenu(); return; }
-            if (NetMenu.Open || CharEditor.Open) return;
-            try { var mm = MainMenuController.Instance; if (mm != null && mm.mainMenuActive) return; } catch (Exception __e) { Err.Swallow(__e); }
+            bool mainMenu = false;
+            try { var mm = MainMenuController.Instance; mainMenu = mm != null && mm.mainMenuActive; } catch (Exception __e) { Err.Swallow(__e); }
+            if (NetMenu.Open || CharEditor.Open || mainMenu)
+            {
+                Plugin.L.LogInfo($"[CHEAT] меню читов не открыл: окно мультиплеера {NetMenu.Open}, редактор персонажа {CharEditor.Open}, главное меню игры {mainMenu}");
+                return;
+            }
             cheatOpen = true; cheatBuilt = false; cheatMsg = ""; cheatPage = 0;
             CheatInput(false);
             Plugin.L.LogInfo("[CHEAT] меню читов открыто");

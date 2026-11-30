@@ -78,6 +78,15 @@ namespace SodCoop
             return true;
         }
 
+        static bool forcePlayStuckLogged;
+
+        internal static void ForcePlayWatch()
+        {
+            if (!ForcingPlay) return;
+            ForcePlayEnd();
+            if (!forcePlayStuckLogged) { forcePlayStuckLogged = true; Plugin.L.LogWarning("[PAUSE] пауза осталась заблокированной после ошибки игры - снял блокировку"); }
+        }
+
         internal static void ForcePlayEnd()
         {
             ForcingPlay = false;

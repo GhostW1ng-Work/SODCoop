@@ -965,14 +965,14 @@ namespace SodCoop
     public static class CheatMenuInteractionBlockPatch
     {
         [HarmonyPrefix]
-        public static bool Prefix() { return !Net.CheatMenuOpen; }
+        public static bool Prefix() { return !(Net.CheatMenuOpen || Net.ChatOpen); }
     }
 
     [HarmonyPatch(typeof(FirstPersonItemController), "Update")]
     public static class CheatMenuItemBlockPatch
     {
         [HarmonyPrefix]
-        public static bool Prefix() { return !Net.CheatMenuOpen; }
+        public static bool Prefix() { return !(Net.CheatMenuOpen || Net.ChatOpen); }
     }
 
     [HarmonyPatch(typeof(SideJob), "OnGooseChaseSuccess")]
@@ -1003,8 +1003,8 @@ namespace SodCoop
         [HarmonyPrefix]
         public static void Prefix(out bool __state) { __state = Net.ForcePlayBegin(); }
 
-        [HarmonyPostfix]
-        public static void Postfix(bool __state) { if (__state) Net.ForcePlayEnd(); }
+        [HarmonyFinalizer]
+        public static void Finalizer(bool __state) { if (__state) Net.ForcePlayEnd(); }
     }
 
     [HarmonyPatch(typeof(CitizenBehaviour), "GameSpeedChange")]
@@ -1346,9 +1346,11 @@ namespace SodCoop
         [HarmonyPostfix]
         public static void Postfix(Player __instance)
         {
+            Net.ForcePlayWatch();
             Net.Poll();
             Net.Tick(__instance);
             Net.CheatKeys();
+            try { Net.ChatTick(); } catch (Exception e) { Err.Swallow(e); }
             FrameProf.Tick();
             try { Net.LoadSnapKey(__instance); } catch (Exception e) { Plugin.L.LogWarning("[SNAP] " + e.Message); }
 

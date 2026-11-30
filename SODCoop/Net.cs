@@ -754,6 +754,7 @@ namespace SodCoop
                     GUI.Label(new Rect(20f, y, 1400f, 30f), t.Key, hudStyle); y += 28f;
                 }
                 try { DrawVoiceHud(hudStyle, hudShadow); } catch (Exception __e) { Err.Swallow(__e); }
+                try { DrawChatHud(); } catch (Exception __e) { Err.Swallow(__e); }
                 GUI.matrix = old;
                 DrawDownHud();
             }

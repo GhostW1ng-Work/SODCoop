@@ -36,12 +36,18 @@ namespace SodCoop
         internal static void CheatKeys()
         {
             if (cheatKeysBroken) return;
-            if (!CheatsActive) { if (cheatOpen) CloseCheatMenu(); return; }
             try
             {
                 KeyCode mk;
                 string ks = (Plugin.CfgCheatMenuKey.Value ?? "").Trim();
-                if (ks != "" && Enum.TryParse<KeyCode>(ks, true, out mk) && KeyDown(mk)) ToggleCheatMenu();
+                bool pressed = ks != "" && Enum.TryParse<KeyCode>(ks, true, out mk) && KeyDown(mk);
+                if (!CheatsActive)
+                {
+                    if (cheatOpen) CloseCheatMenu();
+                    if (pressed) Plugin.L.LogInfo($"[CHEAT] {ks}: читы недоступны (режим {RtMode}, хост {IsHost}, клиент хоста {ClientOfHost}, Hotkeys {Plugin.CfgCheatKeys.Value}, правило {Plugin.CfgClientCheats.Value}/{Rules.ClientCheats})");
+                    return;
+                }
+                if (pressed && !chatOpen) ToggleCheatMenu();
             }
             catch (Exception e)
             {

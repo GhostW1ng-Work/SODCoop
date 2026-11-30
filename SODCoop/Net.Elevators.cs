@@ -226,7 +226,7 @@ namespace SodCoop
 
         static bool IsRelayed(byte t)
         {
-            return t == MsgPos || t == MsgAction || t == MsgItem || t == MsgHeld || t == MsgObj || t == MsgItemEv || t == MsgDoor || t == MsgBodyFx || t == MsgShot || t == MsgWeapon || t == MsgSound || t == MsgDown || t == MsgRevive || t == MsgElevator || t == MsgKnock || t == MsgJob || t == MsgMurder || t == MsgCorpse || t == MsgSnail || t == MsgPermaDead || t == MsgInvite || t == MsgVoice;
+            return t == MsgPos || t == MsgAction || t == MsgItem || t == MsgHeld || t == MsgObj || t == MsgItemEv || t == MsgDoor || t == MsgBodyFx || t == MsgShot || t == MsgWeapon || t == MsgSound || t == MsgDown || t == MsgRevive || t == MsgElevator || t == MsgKnock || t == MsgJob || t == MsgMurder || t == MsgCorpse || t == MsgSnail || t == MsgPermaDead || t == MsgInvite || t == MsgVoice || t == MsgChat;
         }
 
         static bool NeedsCtx(byte t)
@@ -395,6 +395,10 @@ namespace SodCoop
             else if (type == MsgVoice)
             {
                 OnVoiceMsg(rp, reader);
+            }
+            else if (type == MsgChat)
+            {
+                OnChatMsg(rp, reader, rp != null ? rp.pid : 0);
             }
             else if (type == MsgDebt)
             {

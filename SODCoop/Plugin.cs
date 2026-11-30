@@ -23,7 +23,7 @@ namespace SodCoop
     [BepInPlugin("com.flyingfrogs.sodcoop", "SodCoop", Plugin.ModVersion)]
     public class Plugin : BasePlugin
     {
-        internal const string ModVersion = "0.16.9";
+        internal const string ModVersion = "0.17.0";
         internal static ManualLogSource L;
         internal static void Dbg(string m) { try { if (CfgDebugLog != null && CfgDebugLog.Value) L.LogInfo(m); } catch (System.Exception) { } }
         internal static ConfigEntry<NetMode> CfgMode;
@@ -56,6 +56,7 @@ namespace SodCoop
         internal static ConfigEntry<string> CfgReviveKey;
         internal static ConfigEntry<bool> CfgVoice, CfgFrameProf;
         internal static ConfigEntry<string> CfgVoiceKey;
+        internal static ConfigEntry<string> CfgChatKey;
         internal static ConfigEntry<float> CfgVoiceVolume, CfgVoiceRange;
         internal static ConfigEntry<float> CfgAvatarYawOffset;
         internal static ConfigEntry<float> CfgMaxSpeed;
@@ -195,6 +196,7 @@ namespace SodCoop
             CfgReviveKey = Config.Bind("Downed", "ReviveKey", "H",
                 "Key to hold near a downed player to revive him (name from UnityEngine.KeyCode)");
             CfgVoice = Config.Bind("Voice", "Enabled", true, "Proximity voice chat: hold the voice key to talk, players nearby hear you");
+            CfgChatKey = Config.Bind("Chat", "Key", "Return", "Key that opens the text chat (name from UnityEngine.KeyCode). Enter sends, Escape closes");
             CfgVoiceKey = Config.Bind("Voice", "Key", "V", "Push-to-talk key (name from UnityEngine.KeyCode). Can also be changed in the Multiplayer window");
             CfgVoiceVolume = Config.Bind("Voice", "Volume", 1f, "Volume of other players' voices (0-3)");
             CfgVoiceRange = Config.Bind("Voice", "Range", 25f, "Distance in meters at which other players' voices fade out completely");
